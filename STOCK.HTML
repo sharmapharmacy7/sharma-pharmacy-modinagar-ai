@@ -1,0 +1,25 @@
+<!-- Just paste this where you want stock to appear -->
+<section id="pharmacy-stock" class="card" style="padding:20px;">
+    <h3>💊 Current Stock</h3>
+    <div id="stock-container">
+        <p>Loading stock data...</p>
+    </div>
+    <button onclick="refreshStock()" style="margin-top:10px;padding:8px 16px;">🔄 Refresh Stock</button>
+</section>
+
+<script>
+function refreshStock() {
+    document.getElementById('stock-container').innerHTML = '<p>Updating stock...</p>';
+    setTimeout(() => {
+        document.getElementById('stock-container').innerHTML = `
+            <div style="background:#eef8f2;padding:12px;border-radius:8;margin:8px 0;">
+                <b>Paracetamol 500mg</b> - <span style="color:#27ae60;">✅ In Stock (45 tabs)</span>
+            </div>
+            <div style="background:#eef8f2;padding:12px;border-radius:8;margin:8px 0;">
+                <b>Amoxicillin 250mg</b> - <span style="color:#e74c3c;">❌ Out of Stock</span>
+            </div>
+        `;
+    }, 1500);
+}
+document.addEventListener('DOMContentLoaded', () => refreshStock());
+</script>
