@@ -1,0 +1,36 @@
+<!-- Stock Display Snippet - Sharma Pharmacy -->
+<section id="pharmacy-stock" class="card" style="padding:20px;">
+    <h3>💊 Current Stock</h3>
+    <div id="stock-container">
+        <p>Loading stock data...</p>
+    </div>
+    <button onclick="refreshStock()" style="margin-top:10px;padding:8px 16px;">🔄 Refresh Stock</button>
+</section>
+
+<script>
+function refreshStock() {
+    // Show loading state
+    document.getElementById('stock-container').innerHTML = '<p>Updating stock...</p>';
+
+    // In a real implementation, this would call your API or fetch from Excel
+    // For now, show placeholder data
+    setTimeout(() => {
+        document.getElementById('stock-container').innerHTML = `
+            <div style="background:#eef8f2;padding:12px;border-radius:8;margin:8px 0;">
+                <b>Paracetamol 500mg</b> - <span style="color:#27ae60;">✅ In Stock (45 tabs)</span>
+            </div>
+            <div style="background:#eef8f2;padding:12px;border-radius:8;margin:8px 0;">
+                <b>Amoxicillin 250mg</b> - <span style="color:#e74c3c;">❌ Out of Stock</span>
+            </div>
+            <div style="background:#eef8f2;padding:12px;border-radius:8;margin:8px 0;">
+                <b>Ciprofloxacin 500mg</b> - <span style="color:#f39c12;">⚠️ Low Stock (8 tabs)</span>
+            </div>
+        `;
+    }, 1500);
+}
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', () => {
+    refreshStock();
+});
+</script>
